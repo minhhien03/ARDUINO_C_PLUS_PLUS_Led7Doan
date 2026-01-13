@@ -1,0 +1,103 @@
+//khai báo chân PIN
+int ledPin[8] 	=   {2,3,4,5,6,7,8,9};
+				//   a,b,c,d,e,f,g,dp
+int sttArry[10][8]={{1,1,1,1,1,1,0,1}, //số 0
+                    {0,1,1,0,0,0,0,1}, //sô 1
+                    {1,1,0,1,1,0,1,1}, //số 2
+                    {1,1,1,1,0,0,1,1}, //sô 3
+                    {0,1,1,0,0,1,1,1}, //số 4
+                    {1,0,1,1,0,1,1,1}, //sô 5
+                    {1,0,1,1,1,1,1,1}, //số 6
+                    {1,1,1,0,0,0,0,1}, //sô 7
+                    {1,1,1,1,1,1,1,1}, //số 8
+                    {1,1,1,1,0,1,1,1}};//sô 9
+char inByte;
+int inNumber = 0;
+int led7Seg[4] = {10,11,12,13};//led 7 đoạn
+int button1 = A0;
+int button2 = A1;
+//xác định chức năng chân PIN
+void setup()
+{
+	for(int i=0;i<8;i++)
+      	pinMode(ledPin[i],OUTPUT);
+  	for(int i=0;i<4;i++)
+    {
+      	pinMode(led7Seg[i],OUTPUT);//khai bao output
+      	digitalWrite(led7Seg[i],HIGH);//disable led
+    }
+  	pinMode(button1,INPUT);
+  	pinMode(button2,INPUT);
+  	Serial.begin(9600);
+}
+//chương trình chính
+void loop()
+{	
+	hienThi(1,2,3,4);
+}
+
+void hienThi(int number4, int number3, int number2, int number1)
+{
+  	int led1 = led7Seg[0];
+  	int led2 = led7Seg[1];
+  	int led3 = led7Seg[2];
+  	int led4 = led7Seg[3];
+  	int delayTime = 5; // thời gian delay của từng led 7 đoạn
+  	int nLoop = 10; //số lần lặp
+	for(int n=0;n<=nLoop;n++)//vòng lặp hiển thị n lần
+            {
+                //hiển thị ra đèn led1, tắt đèn 2,3,4
+                digitalWrite(led1,LOW);//bật đèn led1
+                digitalWrite(led2,HIGH);//tắt đèn led2
+      			digitalWrite(led3,HIGH);//tắt đèn led3
+                digitalWrite(led4,HIGH);//tắt đèn led4
+                for(int i=0;i<8;i++)
+                    if(sttArry[number1][i]==1)
+                        digitalWrite(ledPin[i],HIGH);
+                    else
+                        digitalWrite(ledPin[i],LOW);
+                delay(delayTime);
+                //hiển thị ra đèn led2, tắt đèn led1,3,4
+                digitalWrite(led1,HIGH);//tắt đèn led1
+                digitalWrite(led2,LOW);//bật đèn led2
+      			digitalWrite(led3,HIGH);//tắt đèn led3
+                digitalWrite(led4,HIGH);//tắt đèn led4
+                for(int i=0;i<8;i++)
+                    if(sttArry[number2][i]==1)
+                        digitalWrite(ledPin[i],HIGH);
+                    else
+                        digitalWrite(ledPin[i],LOW);
+                delay(delayTime);
+      			
+      			//hiển thị ra đèn led3, tắt đèn led1,2,4
+                digitalWrite(led1,HIGH);//tắt đèn led1
+                digitalWrite(led2,HIGH);//bật đèn led2
+      			digitalWrite(led3,LOW);//tắt đèn led3
+                digitalWrite(led4,HIGH);//tắt đèn led4
+                for(int i=0;i<8;i++)
+                    if(sttArry[number3][i]==1)
+                        digitalWrite(ledPin[i],HIGH);
+                    else
+                        digitalWrite(ledPin[i],LOW);
+                delay(delayTime);
+      
+      			//hiển thị ra đèn led4, tắt đèn led1,2,3
+                digitalWrite(led1,HIGH);//tắt đèn led1
+                digitalWrite(led2,HIGH);//bật đèn led2
+      			digitalWrite(led3,HIGH);//tắt đèn led3
+                digitalWrite(led4,LOW);//tắt đèn led4
+                for(int i=0;i<8;i++)
+                    if(sttArry[number4][i]==1)
+                        digitalWrite(ledPin[i],HIGH);
+                    else
+                        digitalWrite(ledPin[i],LOW);
+                delay(delayTime);
+            }
+}
+
+		
+
+
+
+
+
